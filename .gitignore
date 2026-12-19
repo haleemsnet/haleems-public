@@ -20,3 +20,5 @@ public/brand/icon.png
 src/lib/sanity/snapshot.json
 studio/dist/
 studio/.sanity/
+
+.vercel/

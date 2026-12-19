@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "app": { "root": ".", "framework": "nextjs" },
+    "studio": { "root": "studio", "framework": "sanity", "buildCommand": "npm run build" }
+  },
+  "rewrites": [
+    { "source": "/studio/static/:file*", "destination": { "service": "studio", "path": "/static/:file*" } },
+    { "source": "/studio/:path*", "destination": { "service": "studio", "path": "/index.html" } },
+    { "source": "/(.*)", "destination": { "service": "app" } }
+  ]
+}

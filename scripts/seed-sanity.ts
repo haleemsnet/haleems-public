@@ -1,4 +1,4 @@
-import {createClient,type SanityDocumentStub} from '@sanity/client'
+import {createClient,type IdentifiedSanityDocumentStub} from '@sanity/client'
 import {readFile} from 'node:fs/promises'
 import {resolve} from 'node:path'
 import {config,projectId,dataset} from '../src/lib/sanity/client'
@@ -10,11 +10,11 @@ import {coverage} from '../src/config/coverage'
 const localized=(en:string,ha:string,kind='localizedString')=>({_type:kind,en,ha})
 const rich=(s:string)=>[{_type:'block',_key:'p',style:'normal',markDefs:[],children:[{_type:'span',_key:'s',text:s,marks:[]}]}]
 const entry=(key:'flow'|'steps')=>en[key].map(([title,body],i)=>({_key:key+i,_type:'entry',title:localized(title,ha[key][i][0]),description:localized(body,ha[key][i][1],'localizedText')}))
-const home:SanityDocumentStub={_id:'homepage',_type:'homepage',primaryUrl:'#coverage',secondaryUrl:'#network',headline:localized(en.headline[0],ha.headline[0]),accent:localized(en.headline[1],ha.headline[1]),flow:entry('flow'),steps:entry('steps'),values:en.values.map((v,i)=>({_key:'v'+i,...localized(v,ha.values[i])}))}
+const home:IdentifiedSanityDocumentStub={_id:'homepage',_type:'homepage',primaryUrl:'#coverage',secondaryUrl:'#network',headline:localized(en.headline[0],ha.headline[0]),accent:localized(en.headline[1],ha.headline[1]),flow:entry('flow'),steps:entry('steps'),values:en.values.map((v,i)=>({_key:'v'+i,...localized(v,ha.values[i])}))}
 for(const key of ['tag','explore','discover','solutions','flowTitle','stepsTitle','aboutTitle','why','partner','expand','fieldTitle','questions','mapTitle'] as const)home[key]=localized(en[key],ha[key])
 for(const key of ['intro','serviceNote','flowNote','aboutCopy','partnerText','expandCopy','mapNote'] as const)home[key]=localized(en[key],ha[key],'localizedText')
 const social=Object.entries(site.social).map(([label,url],i)=>({_key:'s'+i,_type:'socialLink',label,url}))
-const docs:SanityDocumentStub[]=[
+const docs:IdentifiedSanityDocumentStub[]=[
  home,{_id:'generalSettings',_type:'generalSettings',companyName:site.name,tagline:localized(en.title,ha.title),defaultLanguage:'en',website:site.url||undefined,social},
  {_id:'contactSettings',_type:'contactSettings',...Object.fromEntries(Object.entries(site.contact).filter(([,v])=>!!v))},
  {_id:'seoSettings',_type:'seoSettings',title:localized(en.title+' | '+site.name,ha.title+' | '+site.name),description:localized(en.description,ha.description,'localizedText'),organization:site.name,indexable:!!site.url},

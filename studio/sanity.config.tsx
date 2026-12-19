@@ -5,7 +5,7 @@ import { structure } from "./structure";
 export default defineConfig({
   name: "haleems",
   title: "Haleems Network · Public website",
-  icon: () => <img src="/static/haleems.svg" alt="" width="25" />,
+  icon: () => <img src="/studio/static/haleems.svg" alt="" width="25" />,
   projectId: process.env.SANITY_STUDIO_PROJECT_ID || "unconfigured",
   dataset: process.env.SANITY_STUDIO_DATASET || "production",
   plugins: [structureTool({ structure })],

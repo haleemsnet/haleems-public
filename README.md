@@ -59,3 +59,26 @@ Browse http://127.0.0.1:4080/. The separate Compose project serves static files 
 ## Move to a separate repository
 
 Copy the directory including dotfiles, package-lock.json, tests and public assets. Exclude node_modules, .next, out, test-results, playwright-report, local environment files and generated files listed in .gitignore. Keep .env.example. Run npm ci and the checks above in the new location. Initialize Git there when ready, review the staged files and add the intended remote. No nested repository is needed for the preview.
+
+## Vercel deployment
+
+Import the repository root as one project. The `app` service serves the static site.
+The `studio` service serves Sanity Studio at `/studio`, including direct links to
+editor screens. Both use Sanity's hosted Content Lake independently, so there
+are no service bindings.
+
+1. Add `haleemsnetwork.com` in Vercel Domains and apply the DNS records Vercel shows.
+2. Set `NEXT_PUBLIC_SITE_URL=https://haleemsnetwork.com` for Production only.
+   Set `NEXT_PUBLIC_SANITY_PROJECT_ID` and `SANITY_STUDIO_PROJECT_ID` to the same
+   Sanity project ID. Set `NEXT_PUBLIC_SANITY_DATASET` and `SANITY_STUDIO_DATASET`
+   to the same publicly readable dataset (default `production`).
+3. In Sanity Manage, add `https://haleemsnetwork.com` as a CORS origin with
+   credentials enabled. Use the origin without the Studio path. Grant editors
+   access through Sanity project membership.
+4. Deploy after setting the variables. Check `/`, `/ha/`, and `/studio`, sign in,
+   and refresh a document link. Redeploy after publishing content because the
+   website snapshots published documents during the build.
+
+For local integration, run `npm ci` and `npm ci --prefix studio`, then
+`npx vercel link` and `npx vercel dev` from the root. Allow the exact local
+origin in Sanity CORS for local sign-in.
