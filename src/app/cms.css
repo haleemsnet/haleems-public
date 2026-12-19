@@ -1,0 +1,5 @@
+.cms-notice {padding:14px 20px;background:var(--shade);border-radius:14px;margin-block:12px}
+.cms-notice button {float:right; font-size:24px; cursor:pointer}
+.cms-shots {padding:40px 0 20px;position:relative;background:var(--paper)}
+.cms-shots>div {grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.cms-shots img {max-height:360px;object-fit:contain}
